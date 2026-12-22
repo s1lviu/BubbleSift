@@ -1,6 +1,6 @@
 [package]
 name = "bubblesift"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 description = "Find large iMessage attachments on macOS and review them in Apple Messages"
 repository = "https://github.com/s1lviu/BubbleSift"

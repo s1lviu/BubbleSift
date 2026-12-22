@@ -54,8 +54,12 @@ func actions(_ e: AXUIElement) -> [(String, String)] {
     return (name, d as String? ?? "")
   }
 }
+private let systemDelete = Bundle(for: NSMenu.self).localizedString(
+  forKey: "Delete", value: "Delete", table: "MenuCommands")
+
 func isDelete(_ s: String) -> Bool {
-  ["Delete…", "Delete...", "Șterge…", "Ștergeți…", "Șterge...", "Ștergeți..."].contains(s)
+  // Only accept the exact action that opens a confirmation dialog.
+  s == "Delete…" || s == "Delete..." || s == systemDelete + "…" || s == systemDelete + "..."
 }
 func deletion(_ e: AXUIElement) -> String? {
   let found = actions(e).filter { isDelete($0.1) || isDelete($0.0) }
@@ -674,7 +678,9 @@ func selfTest() {
   precondition(!clockMatches("09:34, other, 09:35", "09:34"))
   precondition(!clockMatches("11:34", "01:34"))
   precondition(!clockMatches("Item, 09:34 AM", "21:34"))
-  precondition(isDelete("Delete…") && !isDelete("Delete Conversation…") && !isDelete("Delete"))
+  precondition(isDelete("Delete…") && isDelete("Delete..."))
+  precondition(isDelete(systemDelete + "…") && isDelete(systemDelete + "..."))
+  precondition(!isDelete(systemDelete) && !isDelete("Delete Conversation…") && !isDelete("Delete"))
   let v = CGRect(x: 0, y: 0, width: 500, height: 300)
   let right = CGRect(x: 380, y: 50, width: 90, height: 50)
   let left = CGRect(x: 10, y: 50, width: 90, height: 50)

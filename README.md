@@ -4,7 +4,7 @@
 
 Find large iMessage attachments on your Mac, see which videos you sent, and open the original conversation before you delete anything. BubbleSift is an open-source macOS app and Rust CLI. It scans the local Apple Messages index in read-only mode.
 
-**[Download for Apple Silicon](https://github.com/s1lviu/BubbleSift/releases/tag/v0.2.0)** · [Build from source](#build-from-source) · [Command line](#command-line) · [Ghid în română](GHID.md)
+**[Download for Apple Silicon](https://github.com/s1lviu/BubbleSift/releases/tag/v0.2.1)** · [Build from source](#build-from-source) · [Command line](#command-line)
 
 [![macOS build and tests](https://github.com/s1lviu/BubbleSift/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/s1lviu/BubbleSift/actions/workflows/ci.yml) &nbsp; [MIT license](LICENSE)
 
@@ -14,7 +14,7 @@ Find large iMessage attachments on your Mac, see which videos you sent, and open
 
 ## Install on macOS
 
-1. Download `BubbleSift-macOS-arm64.zip` from the [v0.2.0 preview](https://github.com/s1lviu/BubbleSift/releases/tag/v0.2.0). Unzip it and move **BubbleSift.app** to **Applications**.
+1. Download `BubbleSift-macOS-arm64.zip` from the [v0.2.1 preview](https://github.com/s1lviu/BubbleSift/releases/tag/v0.2.1). Unzip it and move **BubbleSift.app** to **Applications**.
 2. Open BubbleSift from Finder. If you see **Connect Messages**, click **Choose Messages Folder…**. When the picker opens in `~/Library/Messages`, leave the files unselected and click **Choose Messages**.
 3. When you see the list, you can start filtering. Leave **UI Assist** off for manual review.
 
@@ -55,6 +55,8 @@ Click **Open** to jump to the conversation. Opening a chat can mark it read. The
 <summary>Optional UI Assist for one message or a nearby group (experimental)</summary>
 
 The Swift helper reads the visible Messages interface. Enable **UI Assist** and click **Open Settings** if needed. Look for **System & App Protection Override** on macOS 27.3 or later, or **Accessibility** on earlier versions. Use **Show in Finder** and **+** if the app is missing. Where available, [choose Messages only](https://support.apple.com/en-us/149699). Return and click **Recheck**.
+
+BubbleSift uses English throughout. UI Assist checks for the exact **Delete…** action in English or the current macOS language. If Messages uses a different label or time format, turn off **UI Assist** and review the message manually.
 
 **One message.** Click **Open**. A green outline marks a candidate. If several bubbles match, click **Preview** beside one. The local preview may contain private text and expires after 90 seconds. Use **Try Again** to rescan the visible conversation or **Cancel** to stop. After checking the target, **Request Delete…** asks Messages to show its confirmation. BubbleSift never accepts that confirmation.
 
