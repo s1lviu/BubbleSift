@@ -1,0 +1,23 @@
+name: macOS
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo fmt --check
+      - run: cargo test --release --locked
+      - run: cargo test --release --locked --no-default-features
+      - run: cargo clippy --release --locked --all-targets -- -D warnings
+      - run: ./package.sh
+      - name: Check packaged app and CLI
+        run: |
+          app=target/BubbleSift.app/Contents
+          version=$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")
+          test "$("$app/MacOS/bubblesift" --version)" = "bubblesift $version"
+          "$app/MacOS/bubblesift" --help

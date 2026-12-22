@@ -1,0 +1,27 @@
+[package]
+name = "bubblesift"
+version = "0.2.0"
+edition = "2024"
+description = "Find large iMessage attachments on macOS and review them in Apple Messages"
+repository = "https://github.com/s1lviu/BubbleSift"
+license = "MIT"
+publish = false
+
+[features]
+default = ["desktop"]
+desktop = ["dep:eframe", "dep:objc2", "dep:objc2-app-kit", "dep:objc2-foundation"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4.5", features = ["derive"] }
+rusqlite = "0.37"
+eframe = { version = "0.32.3", optional = true, default-features = false, features = ["default_fonts", "glow", "x11"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6.5", optional = true }
+objc2-app-kit = { version = "0.3.2", optional = true, default-features = false, features = ["std", "NSApplication", "NSPanel", "NSResponder", "NSWindow", "NSSavePanel", "NSOpenPanel"] }
+objc2-foundation = { version = "0.3.2", optional = true, default-features = false, features = ["std", "NSURL", "NSString"] }
+
+[profile.release]
+strip = true

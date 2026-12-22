@@ -1,0 +1,15 @@
+/target
+/dist
+.DS_Store
+*.db*
+*.sqlite*
+*.zip
+*.log
+*.jsonl
+*.csv
+*.command
+.env*
+*.app/
+*.p12
+*.p8
+*.mobileprovision
